@@ -22,7 +22,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 body {
 margin: 0;
 background: var(--cream);
@@ -468,6 +468,32 @@ text-decoration: underline;
 text-underline-offset: 4px;
 }
 
+.legal { font-size: 15px; line-height: 1.8; }
+.legal-soft { background: var(--soft); }
+.legal-inner { width: min(760px, calc(100% - 48px)); margin-inline: auto; }
+.legal h2, .legal h3, .legal h4 { font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; scroll-margin-top: 24px; }
+.legal h2 { margin: 0 0 16px; font-size: clamp(34px, 4vw, 48px); line-height: 1.22; }
+.legal h3 { margin: 56px 0 14px; font-size: 24px; line-height: 1.35; }
+.legal h4 { margin: 32px 0 10px; font-size: 17px; line-height: 1.5; }
+.legal p { margin: 0 0 16px; }
+.legal ul, .legal ol { margin: 0 0 16px; padding-left: 24px; }
+.legal li { margin-bottom: 8px; padding-left: 4px; overflow-wrap: anywhere; }
+.legal li::marker { color: #a9482b; }
+.legal a:not(.button) { color: #a9482b; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.legal .updated { margin-bottom: 40px; color: #6f5f55; font-size: 13px; }
+.legal .note { margin: 28px 0; padding: 20px 24px; border-radius: 14px; background: var(--cream); }
+.legal .note p:last-child { margin-bottom: 0; }
+.legal .toc { margin: 36px 0 0; padding: 20px 0; border-block: 1px solid var(--line); }
+.legal .toc h3 { margin: 0 0 8px; font-size: 15px; letter-spacing: 0; }
+.legal .toc ul { margin: 0; padding: 0; list-style: none; }
+.legal .toc li { margin: 0; padding: 0; }
+.legal .toc li li { padding-left: 20px; }
+.legal .toc a { display: inline-block; padding-block: 5px; }
+.legal .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 32px; margin: 28px 0 0; padding: 0; list-style: none; counter-reset: step; }
+.legal .steps li { display: flex; flex-direction: column; margin: 0; padding: 0; counter-increment: step; }
+.legal .steps p { margin-bottom: 18px; }
+.legal .steps p::before { content: counter(step) ". "; color: #a9482b; font-weight: 600; }
+.legal .steps img { width: 100%; max-width: 300px; height: auto; margin-top: auto; border: 1px solid var(--line); border-radius: 26px; }
 footer {
 border-top: 1px solid var(--line);
 padding-block: 32px;
@@ -481,8 +507,10 @@ gap: 24px;
 }
 
 .footer-inner > p:last-child { justify-self: end; }
+.footer-legal a { text-decoration: underline; text-underline-offset: 3px; }
 
 @media (max-width: 860px) {
+.legal-inner { width: min(100% - 32px, 760px); }
 .shell { width: min(100% - 32px, 720px); }
 .header-inner { grid-template-columns: 1fr auto; }
 nav { display: none; }
@@ -531,6 +559,7 @@ text-align: center;
 }
 
 @media (max-width: 560px) {
+.legal .steps { grid-template-columns: 1fr; }
 .button-small { display: none; }
 .header-inner { grid-template-columns: 1fr; }
 .section { padding-block: 72px; }
@@ -576,8 +605,8 @@ html { scroll-behavior: auto; }
 <a href="#screenshots">Screenshots</a>
 <a href="#faq">FAQ</a>
 <a href="#contact">Contact</a>
-<a href="https://sites.google.com/ecomobile.vn/demo-policy/writing-policy" target="_blank" rel="noopener">Our Policy</a>
-<a href="https://sites.google.com/ecomobile.vn/demo-policy/delete-account" target="_blank" rel="noopener">Delete Account</a>
+<a href="#privacy-policy">Our Policy</a>
+<a href="#delete-account">Delete Account</a>
 </nav>
 <!-- Replace # with the Google Play listing URL -->
 <a class="button button-small" href="https://play.google.com/store/apps/details?id=com.eco.writing" data-todo="google-play-url">Download</a>
@@ -772,6 +801,176 @@ html { scroll-behavior: auto; }
 </div>
 </div>
 </section>
+<section class="section legal" id="privacy-policy">
+<div class="legal-inner">
+<h2>Privacy Policy</h2>
+<p class="updated">Last updated: Aug 18th, 2026</p>
+<h3>Introduce</h3>
+<p>This privacy policy (“Policy”) describes how Eco Mobile (“Eco Mobile”, “we”, “us” or “our”) collects and uses your information (“Personal Information”). (“User”, “you” or “your”) includes what you provide to us in the Writez its products (collectively, “Mobile Applications”). It also describes the choices available to you regarding our use of your Personal Information and how you can access and update this information. This policy does not apply to the practices of companies that we do not own or control or to individuals that we do not employ or manage.</p>
+<p>If you choose to use our Services, you consent to the collection and use of information in connection with this policy. The personal information we collect is used to provide and improve the Services. We will not use, share, transfer or disclose your information to anyone except as described in this Privacy Policy.</p>
+<p>If you have any questions about the Privacy Policy, you can contact via email: <a href="mailto:writing.app@ecomobile.vn">writing.app@ecomobile.vn</a></p>
+<h3>Permission We Use:</h3>
+<ol>
+<li>uses-permission android:name="android.permission.INTERNET to access to the internet to improve user experience and access main function of the app</li>
+<li>uses-permission android:name="android.permission.ACCESS_WIFI_STATE to access to the wifi to improve user experience and access main function of the app</li>
+<li>uses-permission android:name="android.permission.ACCESS_NETWORK_STATE to listen for your device's network changes, to ensure your in-app experience is not stuttering</li>
+<li>uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED used to be able to make sure the app can work properly even if you restart your device</li>
+<li>uses-permission android:name="com.android.launcher.permission.INSTALL_SHORTCUT is access so you can use the shortcut feature to create notes or checklists on the top of the device's home screen</li>
+<li>uses-permission android:name="com.android.launcher.permission.UNINSTALL_SHORTCUT is access so you can use the shortcut feature to create notes or checklists on the top of the device's home screen</li>
+<li>uses-permission android:name="com.android.vending.BILLING Is the right for you to make in-app purchases with in-app packages such as Vip, Vip monthly, No ads,...</li>
+<li>Google Drive access: When you choose to use Writez's synchronization or backup features, Writez requests access to Google Drive as necessary to create, locate, upload, download, and synchronize Writez database backup files between devices using the same authorized Google Account. Google Drive access is used only to provide Writez's backup, restore, and synchronization features and not for unrelated purposes.</li>
+</ol>
+<h3>Types of data collected and how it is used</h3>
+<p>We commit not to share, transfer or disclose your information to third parties for purposes other than the purpose provided. You can choose not to provide us with certain information, but then you may not be able to take advantage of certain features of the Mobile Application. Users who are unsure about what information is required can contact us. Types of data we collect:</p>
+<h4>Usage data</h4>
+<p>When you use our app, we may automatically collect the following types of information to implement important features, improve the app, and provide you with a better experience:</p>
+<ul>
+<li>Platform type (Android)</li>
+<li>Operating system version</li>
+<li>Number of clicks on app features</li>
+<li>Device model</li>
+<li>The language you use for the device system</li>
+<li>Equipment manufacturer</li>
+<li>Time of your phone</li>
+<li>Screen resolution</li>
+<li>Hardware configuration of the device</li>
+</ul>
+<h4>Personal data</h4>
+<p>When you use the synchronization feature of our Application, we may ask you to provide some personal information as follows:</p>
+<ul>
+<li>Email address</li>
+<li>First and last name</li>
+</ul>
+<p>We use this information to display the name and email address of the Google Account currently connected to Writez, helping you identify the account being used for backup and synchronization.</p>
+<p>Additionally, if you communicate with us through our support section or via email, we may collect your email address, your name and any information you voluntarily submit in connection with that support. Such information will only be used to provide you with support services.</p>
+<h4>Log data</h4>
+<p>We would like to inform you that whenever you use our Services, in case of an error in the application, we collect data and information (through third-party products). three) on your phone called Log Data. This log data may include information such as the device's Internet Protocol (“IP”) address, device name, operating system version, application configuration when using our Services, the date and time you use the Services and other statistics.</p>
+<p>We commit to only collecting this data for the purpose of improving application quality.</p>
+<p>We will not sell your data to third parties, but we may share it with third parties who may collect information that can be used to identify you.</p>
+<p>Links to the privacy policy of third-party service providers used by the app:</p>
+<ul>
+<li><a href="https://policies.google.com/privacy">Google Play Services</a></li>
+<li><a href="https://support.google.com/admob/answer/6128543">AdMob</a></li>
+<li><a href="https://firebase.google.com/policies/analytics">Google Analytics for Firebase</a></li>
+<li><a href="https://firebase.google.com/support/privacy/">Firebase</a></li>
+<li><a href="https://support.google.com/drive/answer/2450387">Google Drive</a></li>
+</ul>
+<h3>Google Drive account</h3>
+<p>If you choose to connect your Google Account, Writez allows you to back up and synchronize your note and checklist data through Google Drive. Writez may create and access a database backup file associated with the application so that you can restore or synchronize your content across devices using the same authorized Google Account.</p>
+<p>Using Google Account and Google Drive features is optional. If you do not authorize access, you may continue to use Writez features that do not require Google Drive synchronization.</p>
+<h4>Scope we use:</h4>
+<ul>
+<li>Google Drive access: Writez requests Google Drive access only as necessary to provide backup, synchronization, and restore functionality. This may include creating, locating, uploading, downloading, and accessing Writez backup database files associated with the synchronization feature. We do not use Google Drive access for advertising, user profiling, or purposes unrelated to Writez's backup and synchronization functionality.</li>
+<li>User Profile: When you authorize your Google Account, Writez may access your first and last name. This information is used to display the Google Account currently connected to Writez so that you can identify which account is being used for synchronization.</li>
+<li>Email Address: Writez may access the email address associated with the Google Account you authorize. The email address is displayed in the application to help you identify which account is currently being used for backup and synchronization and to help associate synchronization operations with the correct account.</li>
+</ul>
+<p>Writez does not sell Google Account information, Google Drive data, or note backup data obtained through these permissions.</p>
+<p>We do not use Google Account information or Google Drive data obtained through Google APIs for personalized advertising.</p>
+<p>Our use and transfer of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements.</p>
+<p>We do not share, transfer, or disclose information obtained through Google Account or Google Drive permissions to third parties except where necessary to provide functionality requested by you, where required by applicable law, or as otherwise expressly described in this Privacy Policy.</p>
+<h3>Data protection</h3>
+<p>We maintain reasonable administrative, technical and physical safeguards in an effort to protect against unauthorized access, use, modification and disclosure.</p>
+<p>The security of your personal data is important to us, but remember that no method of transmission over the Internet or method of electronic storage is 100% secure and we cannot guarantee its security. Absolute confidentiality of that data.</p>
+<h3>Delete data</h3>
+<p>You can request deletion of your data by performing the Delete account function. Any backup files stored in your personal Google Drive account may remain in Google Drive after your Writez account is deleted unless they are separately deleted through Writez or Google Drive. You can also revoke Writez's access to your Google Account through your Google Account settings.</p>
+<p>Steps to delete data: Open the application -&gt; Select Settings -&gt; Tap the three-dot button (⋮) next to your account name, if shown -&gt; Select delete account -&gt; Agree to the account deletion information and delete the account</p>
+<h3>Processing of personal information</h3>
+<p>We do not share, transfer or disclose your information to third parties for purposes other than those described in this Privacy Policy. Personal information may be processed for the purposes of maintaining, customizing and developing the Application, improving the User experience and marketing information to Users, conducting research, creating reports, receiving feedback feedback from users. ECO MOBILE is committed to complying with other applicable laws and regulations regarding the processing of Personal Information.</p>
+<h3>User rights</h3>
+<p>You may exercise certain rights in relation to your information processed by us. In particular, you have the right to do the following:</p>
+<p>(i) you have the right to withdraw consent where you have previously given your consent to the processing of your information;</p>
+<p>(ii) you have the right to object to the processing of your information where the processing is carried out on a legal basis other than consent; (</p>
+<p>iii) you have the right to learn whether information is being processed by us, to obtain disclosure regarding certain aspects of the processing and to receive a copy of the information undergoing processing;</p>
+<p>(iv) you have the right to verify the accuracy of your information and to request that such information be updated or corrected;</p>
+<p>(v) in certain circumstances, you have the right to restrict the processing of your information, in which case we will not process your information for any purpose other than storing it. that news;</p>
+<p>(vi) in certain circumstances, you have the right to request that we delete your Personal Information;</p>
+<p>(vii) you have the right to receive your information in a structured, commonly used and machine-readable format and, if technically feasible, to have it transmitted to the controller otherwise without any problems. This provision applies provided that your information is processed by automated means and that the processing is based on your consent, on a contract which you are part of or on pre-contractual obligations .</p>
+<h3>Right to object to processing</h3>
+<p>Where Personal Information is processed for a public interest, in the exercise of an official authority vested in us or for the purposes of the legitimate interests pursued by us, you may object to such processing by providing grounds related to your particular situation to justify such processing. objection. However, you must be aware that if your Personal Information is processed for direct marketing purposes, you can object to such processing at any time without providing any justification. To find out whether we are processing Personal Information for direct marketing purposes, you can refer to the relevant sections of this document.</p>
+<h3>How to exercise these rights</h3>
+<p>Any requests to exercise User rights may be directed to the Owner via the contact details provided in this document. These requests can be made free of charge and will be resolved by the Owner as soon as possible and always within one month.</p>
+<h3>Children's privacy</h3>
+<p>We do not knowingly collect any Personal Information from children under 13 years of age. If you are under 13 years of age, please do not submit any Personal Information through our Mobile Application. We encourage parents and legal guardians to monitor their children's Internet usage and to help enforce this Policy by instructing their children never to provide Personal Information through the Mobile Application us without their permission. If you have reason to believe that a child under 13 years of age has provided Personal Information to us through our Mobile Application, please contact us.</p>
+<h3>Advertisement</h3>
+<p>We may display online advertisements and we may share aggregated and non-identifying information about customers that we collect through the registration process or through online surveys and promotions with certain advertisers. We do not share personally identifiable information about individual customers with advertisers. In some cases, we may use this aggregated and non-identifying information to deliver tailored advertising to target audiences.</p>
+<h3>Links to other mobile applications</h3>
+<p>Our mobile applications contain links to other mobile applications that are not owned or controlled by us. Please note that we are not responsible for the privacy practices of mobile applications or other third parties. We encourage you to be aware when you leave our Mobile Applications and to read the privacy statements of each mobile application that may collect Personal Information.</p>
+<h3>Payment information</h3>
+<p>We may offer paid products and/or services within the App. In such cases, we may use a third party service to process payments</p>
+<p>You can view their Privacy Policy at https://www.google.com/policies/privacy/</p>
+<h4>Paid subscription and pricing</h4>
+<p>In addition to providing basic features for free, Writez premium features. You can purchase packages according to your need or choice. Subscriptions are concluded within the term specified in your order. You can choose between 1 month, 12 month packages. Prices are displayed in your local currency (if supported) and always include applicable Play Store VAT (Value Added Tax).</p>
+<h4>Payment and refunds</h4>
+<p>Payment will be charged to your Google Play account after you confirm payment or end the trial period. Subscription will automatically renew unless canceled at least 24 hours before the end of the current trial or subscription period. You can manage or cancel your subscriptions at any time in your Google Play settings.</p>
+<h4>Refund</h4>
+<p>We generally do not offer refunds for in-app purchases. Refunds are at our sole discretion.</p>
+<h4>Trial</h4>
+<p>We may offer subscriptions with specific trial periods without payment. The length of the free trial depends on the plan you choose and is shown before you subscribe. A free trial subscription will automatically start charging after the trial period ends until you cancel it before the period expires. The first payment for the subscription will be processed on the first day after the end of the trial period.</p>
+<h3>Changes to privacy policy</h3>
+<p>Eco Mobile may change this Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page.</p>
+<p>Changes to this Privacy Policy are effective when they are posted on this page.</p>
+<h3>Contact Information</h3>
+<p>Address: Ha Noi City, Vietnam</p>
+<p>Email: <a href="mailto:writing.app@ecomobile.vn">writing.app@ecomobile.vn</a></p>
+</div>
+</section>
+
+<section class="section legal legal-soft" id="delete-account">
+<div class="legal-inner">
+<h2>Delete your account</h2>
+<p>Deleting your Writez account permanently deletes all of your cloud backups and your account settings, and signs you out on your other devices. Deleted cloud data cannot be retrieved. If a backup file remains in your Google Drive, see <a href="#google-drive">Backup files in Google Drive</a>.</p>
+<p>Books and chapters already saved on each device are kept on that device. To remove them too, delete them in Writez or uninstall the app.</p>
+<div class="note">
+<p><strong>Before you delete your account</strong></p>
+<p>Use “Export Books” in Settings to save a copy of the books and chapters you want to keep.</p>
+<p>Deleting your account does not cancel a Writez Premium subscription. Cancel it in your Google Play settings.</p>
+</div>
+
+<section class="toc" aria-labelledby="toc-title">
+<h3 id="toc-title">Table of contents</h3>
+<ul>
+<li><a href="#in-app">Guide to deleting your account within the app</a></li>
+<li><a href="#request">Account and data deletion request</a>
+<ul>
+<li><a href="#request-form">Option 1: Submit a request via Google Form</a></li>
+<li><a href="#request-email">Option 2: Send an email request</a></li>
+</ul></li>
+<li><a href="#google-drive">Backup files in Google Drive</a></li>
+<li><a href="#cancellation">Cancellation</a></li>
+</ul>
+</section>
+
+<h3 id="in-app">Guide to deleting your account within the app</h3>
+<ol class="steps">
+<li><p>Open Writez and tap your profile picture to open Settings.</p><img src="assets/delete-account/step-1-home.webp" alt="Writez home screen with the profile picture in the top right corner highlighted" width="720" height="1600" loading="lazy"></li>
+<li><p>In Settings, tap the three-dot button (⋮) next to your account name. If you don’t see it, look for “Delete account” directly in Settings.</p><img src="assets/delete-account/step-2-settings.webp" alt="Writez Settings screen with the three-dot button next to the account name highlighted" width="720" height="1600" loading="lazy"></li>
+<li><p>Select “Delete account”.</p><img src="assets/delete-account/step-3-menu.webp" alt="Account options menu with Delete account highlighted" width="720" height="1600" loading="lazy"></li>
+<li><p>Read the information in the pop-up. If you agree, tap “Delete Account”.</p><img src="assets/delete-account/step-4-confirm.webp" alt="Delete this account confirmation with the Delete Account button highlighted" width="720" height="1600" loading="lazy"></li>
+</ol>
+
+<h3 id="request">Account and data deletion request</h3>
+<p>If you are unable to delete your account and data within the Writez app, you can ask us to delete them using one of the two methods below.</p>
+
+<h4 id="request-form">Option 1: Submit a request via Google Form</h4>
+<p>Fill out the form with the email address of the Google account you use to sign in to Writez.</p>
+<p><a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLSdSp3FGAMuQUi7rbobVn4IE6xDk4oEK8kD2mRLgjFFzKV1zIA/viewform" target="_blank" rel="noopener">Open the deletion request form</a></p>
+
+<h4 id="request-email">Option 2: Send an email request</h4>
+<p>Write to our support team at <a href="mailto:writing.app@ecomobile.vn?subject=Account%20Deletion%20Request">writing.app@ecomobile.vn</a> with the subject line “Account Deletion Request”. Please send the email from the exact Google account you used to sign in to Writez, so we can find the right account.</p>
+
+<h3 id="google-drive">Backup files in Google Drive</h3>
+<p>Writez backs up your writing to your personal Google Drive. If any Writez backup file remains there after your account is deleted, you can delete it in Google Drive. You can also remove Writez’s access in your Google Account settings.</p>
+
+<h3 id="cancellation">Cancellation</h3>
+<p>Once you submit an account deletion request by form or email, it will take up to two weeks for your account and data to be deleted. After that, your account and data will not be recoverable.</p>
+<p>To cancel the request, please send an email to <a href="mailto:writing.app@ecomobile.vn">writing.app@ecomobile.vn</a> before the deletion is complete. Deleting your account within the app cannot be undone.</p>
+
+<h3>Writez</h3>
+<p>Address: Ha Noi City, Vietnam<br>
+Support email: <a href="mailto:writing.app@ecomobile.vn">writing.app@ecomobile.vn</a><br>
+Google Play: <a href="https://play.google.com/store/apps/details?id=com.eco.writing">Download Writez</a></p>
+</div>
+</section>
 </main>
 
 <footer>
@@ -781,7 +980,7 @@ html { scroll-behavior: auto; }
 <span>writez</span>
 </a>
 <p>A focused writing space that adapts to the way you write.</p>
-<p>© 2026 Writez. All rights reserved.</p>
+<p class="footer-legal"><a href="#privacy-policy">Privacy Policy</a> · <a href="#delete-account">Delete Account</a><br>© 2026 Writez. All rights reserved.</p>
 </div>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
@@ -803,6 +1002,12 @@ breakpoints: {
 768: { slidesPerView: 2 },
 1024: { slidesPerView: 3 }
 }
+});
+
+// The carousel changes the page height while loading, so settle on the linked section again.
+window.addEventListener("load", () => {
+const target = location.hash && document.getElementById(location.hash.slice(1));
+if (target) target.scrollIntoView({ behavior: "instant" });
 });
 </script>
 </body>
